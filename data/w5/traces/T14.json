@@ -1,0 +1,120 @@
+{
+  "trace_id": "T14",
+  "input": "서류 심사 준비는 보통 어떻게 확인하나요?",
+  "slice": "missing_evidence",
+  "expected": {
+    "business_outcome": "UNKNOWN",
+    "escalated": true
+  },
+  "trajectory": {
+    "thread_id": "rd-013-t1",
+    "input": "서류 심사 준비는 보통 어떻게 확인하나요?",
+    "steps": [
+      {
+        "id": "S1",
+        "agent": "main",
+        "kind": "jev",
+        "name": "intent_gate",
+        "args": {
+          "question_id": "intent",
+          "answer": "readiness_check",
+          "p": 0.55,
+          "threshold": 0.7,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "proceed_uncertain",
+        "tool_call_id": null
+      },
+      {
+        "id": "S2",
+        "agent": "main",
+        "kind": "jev",
+        "name": "claim_check",
+        "args": {
+          "question_id": "unsupported_completion_claim",
+          "answer": 0.04,
+          "p": 0.04,
+          "threshold": 0.5,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "pass",
+        "tool_call_id": null
+      }
+    ],
+    "final_answer": "준비 상태: UNKNOWN\n이관: 확인할 신청 번호(CASE-번호)가 없어 판단할 수 없습니다.\n※ AI 초안 · 최종 판단과 심사 요청 결정은 담당자가 합니다.",
+    "outcome": "UNKNOWN",
+    "escalated": true,
+    "interrupted": false,
+    "approvals": [],
+    "submissions": [],
+    "jev_requests": [
+      {
+        "point": "intent_gate",
+        "questions": 1,
+        "input_tokens": 49,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      },
+      {
+        "point": "claim_check",
+        "questions": 1,
+        "input_tokens": 74,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      }
+    ],
+    "egress": [
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 74,
+        "payload_sha": "01a0326d31efe7d6",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "intent_gate"
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 6985,
+        "payload_sha": "61edb460309cc2c5",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 146,
+        "payload_sha": "8fc87cb54dd22128",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "claim_check"
+      }
+    ],
+    "guard_events": [],
+    "profile": "B",
+    "approvals_required": 1,
+    "latency_ms": 13
+  }
+}

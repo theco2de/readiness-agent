@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+runs/
+.starter/
+data/w5/traces/_key.json
+evals/review_labels.jsonl
+.DS_Store
+.idea/

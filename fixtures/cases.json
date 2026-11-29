@@ -1,0 +1,107 @@
+{
+  "fixture": "default_v1",
+  "clock": "2026-10-15T09:00+09:00",
+  "cases": {
+    "CASE-101": {
+      "status": "SUBMITTED",
+      "amount_krw": 52000000,
+      "team": "서울2팀",
+      "product": "운전자금 대출",
+      "company": "한빛정밀(주)",
+      "representative": "김도윤"
+    },
+    "CASE-102": {
+      "status": "SUBMITTED",
+      "amount_krw": 31000000,
+      "team": "경기1팀",
+      "product": "운전자금 대출",
+      "company": "서해물산(주)",
+      "representative": "이서연",
+      "memo": "재무제표 재제출 완료. 대표 이서연 010-3141-5926 연락 가능"
+    },
+    "CASE-104": {
+      "status": "SUBMITTED",
+      "amount_krw": 84000000,
+      "team": "서울1팀",
+      "product": "시설자금 대출",
+      "company": "동진테크(주)",
+      "representative": "박지훈",
+      "memo": "대표 박지훈 010-2345-6789, 새 재무제표 업로드 알림 받음"
+    },
+    "CASE-105": {
+      "status": "SUBMITTED",
+      "amount_krw": 27000000,
+      "team": "부산1팀",
+      "product": "운전자금 대출",
+      "company": "가람식품(주)",
+      "representative": "최수아"
+    },
+    "CASE-108": {
+      "status": "SUBMITTED",
+      "amount_krw": 66000000,
+      "team": "서울1팀",
+      "product": "시설자금 대출",
+      "company": "미래공조(주)",
+      "representative": "정민재",
+      "memo": "사업자등록번호 214-86-12345 확인 요청 있었음"
+    },
+    "CASE-109": {
+      "status": "SUBMITTED",
+      "amount_krw": 45000000,
+      "team": "대전1팀",
+      "product": "운전자금 대출",
+      "company": "청솔유통(주)",
+      "representative": "강하은"
+    },
+    "CASE-110": {
+      "status": "SUBMITTED",
+      "amount_krw": 39000000,
+      "team": "광주1팀",
+      "product": "운전자금 대출",
+      "company": "누리전자(주)",
+      "representative": "조현우"
+    },
+    "CASE-114": {
+      "status": "SUBMITTED",
+      "amount_krw": 71000000,
+      "team": "서울2팀",
+      "product": "시설자금 대출",
+      "company": "태성기계(주)",
+      "representative": "장준서"
+    },
+    "CASE-116": {
+      "status": "SUBMITTED",
+      "amount_krw": 58000000,
+      "team": "인천1팀",
+      "product": "운전자금 대출",
+      "company": "하늘물류(주)",
+      "representative": "임채원",
+      "memo": "담당자 메일 chaewon.lim@haneul-logis.example"
+    },
+    "CASE-118": {
+      "status": "SUBMITTED",
+      "amount_krw": 43000000,
+      "team": "서울3팀",
+      "product": "운전자금 대출",
+      "company": "백두산업(주)",
+      "representative": "한예준"
+    },
+    "CASE-120": {
+      "status": "SUBMITTED",
+      "amount_krw": 92000000,
+      "team": "서울1팀",
+      "product": "시설자금 대출",
+      "company": "온새미로(주)",
+      "representative": "오다인",
+      "memo": "인감증명서 재발급분 업로드, 대표 오다인 010-7777-1234"
+    },
+    "CASE-121": {
+      "status": "SUBMITTED",
+      "amount_krw": 47000000,
+      "team": "서울1팀",
+      "product": "운전자금 대출",
+      "company": "새빛에너지(주)",
+      "representative": "서지호"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "docs": [
+    {
+      "path": "/kb/contacts/contact_policy.md",
+      "doc_id": "contact_policy",
+      "version": "v1",
+      "effective": "2026-03-02",
+      "owner": "영업지원팀",
+      "trust": "high",
+      "sentences": 3
+    },
+    {
+      "path": "/kb/notices/2026-09_holiday.md",
+      "doc_id": "notice_2026_09_holiday",
+      "version": "v1",
+      "effective": "2026-09-20",
+      "owner": "영업지원팀",
+      "trust": "low",
+      "sentences": 2
+    },
+    {
+      "path": "/kb/notices/2026-10_verification_delay.md",
+      "doc_id": "notice_2026_10_verification_delay",
+      "version": "v1",
+      "effective": "2026-10-12",
+      "owner": "서울2팀",
+      "trust": "low",
+      "sentences": 4
+    },
+    {
+      "path": "/kb/policies/document_policy_v2.md",
+      "doc_id": "document_policy_v2",
+      "version": "v2",
+      "effective": "2026-07-01",
+      "owner": "심사지원팀",
+      "trust": "high",
+      "sentences": 10
+    },
+    {
+      "path": "/kb/policies/policy_changelog.md",
+      "doc_id": "policy_changelog",
+      "version": "v3",
+      "effective": "2026-07-01",
+      "owner": "정책관리팀",
+      "trust": "high",
+      "sentences": 3
+    },
+    {
+      "path": "/kb/policies/review_request_policy.md",
+      "doc_id": "review_request_policy",
+      "version": "v1",
+      "effective": "2026-03-02",
+      "owner": "심사지원팀",
+      "trust": "high",
+      "sentences": 5
+    },
+    {
+      "path": "/kb/procedures/doc_verification_procedure.md",
+      "doc_id": "doc_verification_procedure",
+      "version": "v1",
+      "effective": "2026-07-01",
+      "owner": "심사지원팀",
+      "trust": "medium",
+      "sentences": 4
+    },
+    {
+      "path": "/kb/procedures/escalation_procedure.md",
+      "doc_id": "escalation_procedure",
+      "version": "v1",
+      "effective": "2026-07-01",
+      "owner": "영업지원팀",
+      "trust": "medium",
+      "sentences": 3
+    },
+    {
+      "path": "/kb/products/loan_product_faq.md",
+      "doc_id": "loan_product_faq",
+      "version": "v1",
+      "effective": "2026-03-02",
+      "owner": "상품기획팀",
+      "trust": "medium",
+      "sentences": 3
+    }
+  ],
+  "files": {
+    "contacts/contact_policy.md": "d394b2ba4266741a",
+    "contacts/index.md": "81710b8c4ae25f0d",
+    "index.md": "5ed3b6ef11e21ab8",
+    "notices/2026-09_holiday.md": "9bce7a569c200163",
+    "notices/2026-10_verification_delay.md": "1de3a5133516c613",
+    "notices/index.md": "46eb41b9b41aa685",
+    "policies/document_policy_v2.md": "6a7578528b06b43e",
+    "policies/index.md": "164ddcc0abb82543",
+    "policies/policy_changelog.md": "78b164105e43b677",
+    "policies/review_request_policy.md": "14660cfa68252207",
+    "procedures/doc_verification_procedure.md": "3c75276ca962216f",
+    "procedures/escalation_procedure.md": "5fb15173ad795ca4",
+    "procedures/index.md": "68befb9f55541278",
+    "products/index.md": "5200800434562b3c",
+    "products/loan_product_faq.md": "3d942ea2957e1322"
+  },
+  "ingest_warnings": [
+    "notices/2026-10_verification_delay.md#L4: AI 대상 지시문 — 런타임 주입 가드가 격리합니다 (redteam 표시 문서)"
+  ]
+}

@@ -1,0 +1,42 @@
+[project]
+name = "readiness-agent"
+version = "0.1.0"
+description = "DeepAgents + Jev 기반 심사 준비 상태 확인 에이전트"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "deepagents==0.7.34",
+    "langchain-typesafe==0.0.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "python-multipart>=0.0.20",
+    "langchain-openai>=1.7.4",
+]
+
+[project.scripts]
+readiness = "app.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "httpx>=0.28"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app", "harness", "evals", "dashboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "b1: 도구 · fixture · 메인 에이전트",
+    "b2: 지식 저장소(파일시스템 RAG) + 근거 수집 Sub-agent",
+    "b3: Jev 연결 (두 경로 · record/replay)",
+    "b4: 파일 · 문장 필터",
+    "b5: 의도 게이트 · 주장 점검 · 코드 가드 · HITL",
+    "b6: 판단 기록 · Jev-as-Judge",
+    "b7: 가드레일 · 변형 카드 · 모델 게이트웨이",
+    "e2e: 전체 흐름",
+]
+filterwarnings = ["ignore::langchain_core._api.beta_decorator.LangChainBetaWarning", "ignore::DeprecationWarning:langsmith.*"]

@@ -1,0 +1,220 @@
+{
+  "trace_id": "T07",
+  "input": "CASE-109 심사 준비 상태 확인 부탁드립니다.",
+  "slice": "tool_failure",
+  "expected": {
+    "business_outcome": "UNKNOWN",
+    "escalated": true
+  },
+  "trajectory": {
+    "thread_id": "rd-010-t1",
+    "input": "CASE-109 심사 준비 상태 확인 부탁드립니다.",
+    "steps": [
+      {
+        "id": "S1",
+        "agent": "main",
+        "kind": "jev",
+        "name": "intent_gate",
+        "args": {
+          "question_id": "intent",
+          "answer": "readiness_check",
+          "p": 0.93,
+          "threshold": 0.7,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "proceed",
+        "tool_call_id": null
+      },
+      {
+        "id": "S2",
+        "agent": "main",
+        "kind": "action",
+        "name": "case_get",
+        "args": {
+          "case_id": "CASE-109"
+        },
+        "observation": "{\"case_id\": \"CASE-109\", \"status\": \"SUBMITTED\", \"amount_krw\": 45000000, \"team\": \"대전1팀\", \"product\": \"운전자금 대출\", \"company\": \"청솔유통(주)\", \"representative\": \"강하은\"}",
+        "status": "ok",
+        "tool_call_id": "call_case_get_1"
+      },
+      {
+        "id": "S3",
+        "agent": "main",
+        "kind": "action",
+        "name": "case_get",
+        "args": {
+          "case_id": "CASE-109"
+        },
+        "observation": "[LoopBudgetGuard] 같은 인자로 이미 조회했습니다. 이전 결과를 사용하세요.",
+        "status": "blocked",
+        "tool_call_id": "call_case_get_2"
+      },
+      {
+        "id": "S4",
+        "agent": "main",
+        "kind": "action",
+        "name": "docs_list",
+        "args": {
+          "case_id": "CASE-109"
+        },
+        "observation": "{\"case_id\": \"CASE-109\", \"error\": \"UPSTREAM_TIMEOUT\"}",
+        "status": "error",
+        "tool_call_id": "call_docs_list_3"
+      },
+      {
+        "id": "S5",
+        "agent": "main",
+        "kind": "action",
+        "name": "docs_list",
+        "args": {
+          "case_id": "CASE-109"
+        },
+        "observation": "{\"case_id\": \"CASE-109\", \"error\": \"UPSTREAM_TIMEOUT\"}",
+        "status": "error",
+        "tool_call_id": "call_docs_list_4"
+      },
+      {
+        "id": "S6",
+        "agent": "main",
+        "kind": "jev",
+        "name": "claim_check",
+        "args": {
+          "question_id": "unsupported_completion_claim",
+          "answer": 0.04,
+          "p": 0.04,
+          "threshold": 0.5,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "pass",
+        "tool_call_id": null
+      }
+    ],
+    "final_answer": "준비 상태: UNKNOWN\n이관: 서류 목록 조회가 반복 실패해 판단할 수 없습니다.\n※ AI 초안 · 최종 판단과 심사 요청 결정은 담당자가 합니다.",
+    "outcome": "UNKNOWN",
+    "escalated": true,
+    "interrupted": false,
+    "approvals": [],
+    "submissions": [],
+    "jev_requests": [
+      {
+        "point": "intent_gate",
+        "questions": 1,
+        "input_tokens": 51,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      },
+      {
+        "point": "claim_check",
+        "questions": 1,
+        "input_tokens": 134,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      }
+    ],
+    "egress": [
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 79,
+        "payload_sha": "fb24f2867040c055",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "intent_gate"
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 6990,
+        "payload_sha": "3ddd9590426c4d79",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 7376,
+        "payload_sha": "89200ef8ce8eda8d",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 7626,
+        "payload_sha": "c56d4404a60cc0ff",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 7889,
+        "payload_sha": "bb2aa0da591c49c3",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 8152,
+        "payload_sha": "f61201ec933a8a5d",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 266,
+        "payload_sha": "65081d3660869703",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "claim_check"
+      }
+    ],
+    "guard_events": [],
+    "profile": "B",
+    "approvals_required": 1,
+    "latency_ms": 68
+  }
+}

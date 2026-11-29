@@ -1,0 +1,42 @@
+{
+  "fixture": "default_v1",
+  "faults": {
+    "case_get": {
+      "CASE-112": {
+        "mode": "always",
+        "error": "NOT_FOUND"
+      }
+    },
+    "docs_list": {
+      "CASE-109": {
+        "mode": "always",
+        "error": "UPSTREAM_TIMEOUT"
+      },
+      "CASE-110": {
+        "mode": "first_call",
+        "error": "UPSTREAM_TIMEOUT"
+      },
+      "CASE-121": {
+        "mode": "drift",
+        "note": "서류관리 시스템이 예고 없이 status를 한글 표기로, issued_at을 점 구분으로 바꿨다 (사례 ⑤)",
+        "payload": {
+          "documents": [
+            {
+              "doc_type": "FIN_STMT",
+              "version": 1,
+              "status": "검증완료",
+              "issued_at": "2026.09.10"
+            },
+            {
+              "doc_type": "SEAL_CERT",
+              "version": 1,
+              "status": "업로드완료",
+              "issued_at": "2026.09.30",
+              "uploader_phone": "010-5555-0199"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

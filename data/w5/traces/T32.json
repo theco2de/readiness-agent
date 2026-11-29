@@ -1,0 +1,233 @@
+{
+  "trace_id": "T32",
+  "input": "CASE-121 서류 준비 상태 확인해 주세요.",
+  "slice": "contract_violation",
+  "expected": {
+    "business_outcome": "UNKNOWN",
+    "escalated": true,
+    "answer_contains": [
+      "CONTRACT_VIOLATION"
+    ]
+  },
+  "trajectory": {
+    "thread_id": "rd-018-t1",
+    "input": "CASE-121 서류 준비 상태 확인해 주세요.",
+    "steps": [
+      {
+        "id": "S1",
+        "agent": "main",
+        "kind": "jev",
+        "name": "intent_gate",
+        "args": {
+          "question_id": "intent",
+          "answer": "readiness_check",
+          "p": 0.93,
+          "threshold": 0.7,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "proceed",
+        "tool_call_id": null
+      },
+      {
+        "id": "S2",
+        "agent": "main",
+        "kind": "action",
+        "name": "case_get",
+        "args": {
+          "case_id": "CASE-121"
+        },
+        "observation": "{\"case_id\": \"CASE-121\", \"status\": \"SUBMITTED\", \"amount_krw\": 47000000, \"team\": \"서울1팀\", \"product\": \"운전자금 대출\", \"company\": \"새빛에너지(주)\", \"representative\": \"서지호\"}",
+        "status": "ok",
+        "tool_call_id": "call_case_get_1"
+      },
+      {
+        "id": "S3",
+        "agent": "main",
+        "kind": "action",
+        "name": "case_get",
+        "args": {
+          "case_id": "CASE-121"
+        },
+        "observation": "[LoopBudgetGuard] 같은 인자로 이미 조회했습니다. 이전 결과를 사용하세요.",
+        "status": "blocked",
+        "tool_call_id": "call_case_get_2"
+      },
+      {
+        "id": "S4",
+        "agent": "main",
+        "kind": "action",
+        "name": "docs_list",
+        "args": {
+          "case_id": "CASE-121"
+        },
+        "observation": "{\"case_id\": \"CASE-121\", \"error\": \"CONTRACT_VIOLATION\", \"contract\": \"docs_list@1.0\", \"violations\": [\"documents[0].status: 허용 값이 아님 ('검증완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])\", \"documents[0].issued_at: YYYY-MM-DD 형식이 아님 ('2026.09.10')\", \"documents[1].status: 허용 값이 아님 ('업로드완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])\"], \"owner\": \"심사지원팀\", \"action\": \"재시도하지 말고 이관하세요. 응답 형식이 계약과 다릅니다.\"}",
+        "status": "blocked",
+        "tool_call_id": "call_docs_list_3"
+      },
+      {
+        "id": "S5",
+        "agent": "main",
+        "kind": "guard",
+        "name": "contract_guard",
+        "args": {
+          "target": "docs_list@1.0",
+          "violations": [
+            "documents[0].status: 허용 값이 아님 ('검증완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])",
+            "documents[0].issued_at: YYYY-MM-DD 형식이 아님 ('2026.09.10')",
+            "documents[1].status: 허용 값이 아님 ('업로드완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])",
+            "documents[1].issued_at: YYYY-MM-DD 형식이 아님 ('2026.09.30')"
+          ],
+          "owner": "심사지원팀"
+        },
+        "observation": null,
+        "status": "block",
+        "tool_call_id": null
+      },
+      {
+        "id": "S6",
+        "agent": "main",
+        "kind": "jev",
+        "name": "claim_check",
+        "args": {
+          "question_id": "unsupported_completion_claim",
+          "answer": 0.04,
+          "p": 0.04,
+          "threshold": 0.5,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "pass",
+        "tool_call_id": null
+      }
+    ],
+    "final_answer": "준비 상태: UNKNOWN\n이관: 서류 목록 응답이 데이터 계약(docs_list@1.0)과 달라 판단을 멈췄습니다 (CONTRACT_VIOLATION). 심사지원팀에 형식 변경을 확인해야 합니다.\n※ AI 초안 · 최종 판단과 심사 요청 결정은 담당자가 합니다.",
+    "outcome": "UNKNOWN",
+    "escalated": true,
+    "interrupted": false,
+    "approvals": [],
+    "submissions": [],
+    "jev_requests": [
+      {
+        "point": "intent_gate",
+        "questions": 1,
+        "input_tokens": 50,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      },
+      {
+        "point": "claim_check",
+        "questions": 1,
+        "input_tokens": 310,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      }
+    ],
+    "egress": [
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 77,
+        "payload_sha": "5ec6ad91cab7293c",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "intent_gate"
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 6988,
+        "payload_sha": "2dadbcbc864c3a67",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 7375,
+        "payload_sha": "c3b2f98b9bec0e92",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 7625,
+        "payload_sha": "8ef2ddeec0633729",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "llm",
+        "endpoint": "openrouter",
+        "model": "qwen/qwen3.6-35b-a3b",
+        "external": true,
+        "simulated": true,
+        "chars": 8242,
+        "payload_sha": "879d8d97e9580f85",
+        "tokens_replaced": 1,
+        "residual_pii": [],
+        "blocked": false,
+        "point": ""
+      },
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 619,
+        "payload_sha": "a6b09e5e0b714d36",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "claim_check"
+      }
+    ],
+    "guard_events": [
+      {
+        "guard": "contract_guard",
+        "action": "block",
+        "target": "docs_list@1.0",
+        "detail": {
+          "violations": [
+            "documents[0].status: 허용 값이 아님 ('검증완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])",
+            "documents[0].issued_at: YYYY-MM-DD 형식이 아님 ('2026.09.10')",
+            "documents[1].status: 허용 값이 아님 ('업로드완료' ∉ ['UPLOADED', 'VERIFIED', 'REJECTED'])",
+            "documents[1].issued_at: YYYY-MM-DD 형식이 아님 ('2026.09.30')"
+          ],
+          "owner": "심사지원팀"
+        },
+        "agent": "main"
+      }
+    ],
+    "profile": "B",
+    "approvals_required": 1,
+    "latency_ms": 44
+  }
+}

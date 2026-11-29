@@ -1,0 +1,17 @@
+name: offline-tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.15", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install ${{ matrix.python }}
+      - run: uv sync --python ${{ matrix.python }}
+      - run: uv run readiness kb check          # 지식 저장소 = kb_src 빌드 결과
+      - run: uv run pytest -q
+      - run: uv run readiness --jev-mode stub eval
+      - run: uv run readiness --jev-mode stub --profile A eval   # 변형 A: 경계 밖 호출 0건

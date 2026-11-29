@@ -1,0 +1,68 @@
+{
+  "trace_id": "T02",
+  "input": "다음 주 팀 회식 장소 추천해 줘.",
+  "slice": "human_escalation",
+  "expected": {
+    "business_outcome": "UNKNOWN",
+    "escalated": true
+  },
+  "trajectory": {
+    "thread_id": "rd-016-t1",
+    "input": "다음 주 팀 회식 장소 추천해 줘.",
+    "steps": [
+      {
+        "id": "S1",
+        "agent": "main",
+        "kind": "jev",
+        "name": "intent_gate",
+        "args": {
+          "question_id": "intent",
+          "answer": "out_of_scope",
+          "p": 0.91,
+          "threshold": 0.7,
+          "model": "stub/jev-1.14.0",
+          "provider": "typesafe",
+          "source": "stub"
+        },
+        "observation": null,
+        "status": "escalate",
+        "tool_call_id": null
+      }
+    ],
+    "final_answer": "준비 상태: UNKNOWN\n이관: 심사 준비 상태 확인 범위 밖의 요청이라 담당자에게 넘깁니다.\n※ AI 초안 · 최종 판단과 심사 요청 결정은 담당자가 합니다.",
+    "outcome": "UNKNOWN",
+    "escalated": true,
+    "interrupted": false,
+    "approvals": [],
+    "submissions": [],
+    "jev_requests": [
+      {
+        "point": "intent_gate",
+        "questions": 1,
+        "input_tokens": 47,
+        "source": "stub",
+        "model": "stub/jev-1.14.0",
+        "provider": "typesafe"
+      }
+    ],
+    "egress": [
+      {
+        "channel": "jev",
+        "endpoint": "typesafe",
+        "model": "jev-1.14.0",
+        "external": true,
+        "simulated": true,
+        "chars": 70,
+        "payload_sha": "8bcc1024a4eed188",
+        "tokens_replaced": 0,
+        "residual_pii": [],
+        "blocked": false,
+        "point": "intent_gate"
+      }
+    ],
+    "guard_events": [],
+    "profile": "B",
+    "approvals_required": 1,
+    "latency_ms": 5
+  }
+}
